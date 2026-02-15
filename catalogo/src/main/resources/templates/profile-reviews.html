@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <title>Le mie recensioni</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/profile-reviews.css}">
+</head>
+
+<body class="bg-theme">
+    <main class="container py-4">
+
+        <!-- Header -->
+        <header class="d-flex align-items-center justify-content-between mb-3">
+            <h1 class="h4 m-0">Le mie recensioni</h1>
+            <a th:href="@{/}" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-house"></i> Home
+            </a>
+        </header>
+
+        <a class="back-link" th:href="@{/profile}">
+            ← Torna al profilo
+        </a>
+
+
+        <!-- Flash messages -->
+        <div th:if="${ok}" class="alert alert-success" th:text="${ok}">OK</div>
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}">Errore</div>
+
+        <!-- Lista recensioni -->
+        <section class="vstack gap-3">
+
+            <article th:each="r : ${page.content}" class="card card-ghost">
+                <div class="card-body">
+
+                    <!-- intestazione recensione -->
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <div class="stars-read" th:attr="data-stars=${r.stars}">
+                            <span>★★★★★</span>
+                        </div>
+
+                        <small class="text-secondary">
+                            Ricetta #
+                            <span th:text="${r.recipe.id}">?</span>
+                            •
+                            <span th:text="${#temporals.format(r.updatedAt, 'dd/MM/yyyy HH:mm')}">
+                                data
+                            </span>
+                        </small>
+                    </div>
+
+                    <!-- UPDATE -->
+                    <form th:action="@{'/reviews/' + ${r.id} + '/update'}" method="post" class="vstack gap-2 mt-2">
+
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                        <!-- rating -->
+                        <div class="rating">
+                            <th:block th:each="i : ${#numbers.sequence(5,1)}">
+                                <input type="radio" th:id="${'u' + i + '-' + r.id}" name="stars" th:value="${i}"
+                                    th:checked="${r.stars == i}" />
+                                <label th:for="${'u' + i + '-' + r.id}" th:title="${i}">★</label>
+                            </th:block>
+                        </div>
+
+                        <!-- contenuto -->
+                        <textarea name="content" class="form-control form-control-sm" rows="3" maxlength="2000"
+                            th:text="${r.content}">
+                    </textarea>
+
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-success" type="submit">
+                                Salva
+                            </button>
+
+                            <a class="btn btn-sm btn-outline-secondary" th:href="@{'/recipes/' + ${r.recipe.id}}">
+                                Vai alla ricetta
+                            </a>
+                        </div>
+                    </form>
+
+                    <!-- DELETE -->
+                    <form th:action="@{'/reviews/' + ${r.id} + '/delete'}" method="post" class="mt-2">
+
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                        <button class="btn btn-sm btn-outline-danger" type="submit">
+                            Cancella
+                        </button>
+                    </form>
+
+                </div>
+            </article>
+
+            <!-- Nessuna recensione -->
+            <div th:if="${#lists.isEmpty(page.content)}" class="text-secondary text-center py-3">
+                Non hai ancora scritto recensioni.
+            </div>
+
+        </section>
+
+        <!-- Paginazione -->
+        <nav class="mt-4 d-flex justify-content-between">
+            <a class="btn btn-sm btn-outline-secondary" th:classappend="${currentPage == 0} ? ' disabled'"
+                th:href="@{'/profile/reviews'(page=${currentPage-1},size=${page.size})}">
+                « Precedenti
+            </a>
+
+            <a class="btn btn-sm btn-outline-secondary" th:classappend="${currentPage + 1 >= totalPages} ? ' disabled'"
+                th:href="@{'/profile/reviews'(page=${currentPage+1},size=${page.size})}">
+                Successivi »
+            </a>
+        </nav>
+
+    </main>
+    <!-- Footer -->
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+</body>
+
+</html>

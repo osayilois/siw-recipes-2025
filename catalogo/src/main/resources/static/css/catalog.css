@@ -1,0 +1,94 @@
+/* ===== CATALOG PAGE ===== */
+
+.catalog-page {
+    background: var(--beige-50);
+}
+
+/* Titolo pagina */
+.catalog-page h1 {
+    font-family: "Lora", serif;
+    color: var(--brown-500);
+    margin-bottom: 2rem;
+    line-height: 1.15;
+}
+
+/* ===== GRID ===== */
+
+.cards {
+    column-count: 3;
+    column-gap: 28px;
+}
+
+@media (max-width: 992px) {
+    .cards {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 576px) {
+    .cards {
+        column-count: 1;
+    }
+}
+
+/* ===== CARD ===== */
+
+.pcard {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    break-inside: avoid;
+    border: 1px solid rgba(0, 0, 0, .05);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.pcard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .08);
+}
+
+/* ===== IMAGE ===== */
+
+.pcard__media {
+    margin: 0;
+    overflow: hidden;
+}
+
+.pcard__media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    background: var(--beige-100);
+}
+
+/* ===== BODY ===== */
+
+.pcard__body {
+    padding: 18px;
+}
+
+.pcard__cat {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--brown-400);
+    letter-spacing: .3px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.pcard__title {
+    font-family: "Lora", serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+
+.pcard__body p {
+    font-family: "Quicksand", system-ui, sans-serif;
+    font-size: .9rem;
+    color: #7e766f;
+    margin: 0;
+}

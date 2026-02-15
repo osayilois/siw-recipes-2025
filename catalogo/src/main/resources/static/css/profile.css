@@ -1,0 +1,78 @@
+body {
+    font-family: 'Lora', serif;
+    background-color: #f4f1ea;
+}
+
+.profile-container {
+    display: flex;
+    justify-content: center;
+    padding: 80px 20px;
+    min-height: 80vh;
+}
+
+.profile-card {
+    background: white;
+    padding: 50px 40px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.profile-title {
+    font-size: 32px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.profile-subtitle {
+    color: #7a7a7a;
+    margin-bottom: 35px;
+}
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.profile-btn {
+    padding: 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.25s ease;
+    letter-spacing: 0.3px;
+}
+
+/* Bottone principale */
+.profile-btn.primary {
+    background-color: #8c5e3c;
+    color: white;
+}
+
+.profile-btn.primary:hover {
+    background-color: #6f472b;
+}
+
+/* Secondario */
+.profile-btn.secondary {
+    background-color: #d6c6b8;
+    color: #4a3a2f;
+}
+
+.profile-btn.secondary:hover {
+    background-color: #c4b3a4;
+}
+
+/* Outline */
+.profile-btn.outline {
+    border: 2px solid #8c5e3c;
+    color: #8c5e3c;
+}
+
+.profile-btn.outline:hover {
+    background-color: #8c5e3c;
+    color: white;
+}

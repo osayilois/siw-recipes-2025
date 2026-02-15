@@ -1,0 +1,263 @@
+/* ============== THEME ============== */
+:root {
+    --bg: #f6f2ed;
+    /* beige chiaro */
+    --panel: #ffffff;
+    /* card background */
+    --ink: #1c1b1a;
+    /* testo principale */
+    --muted: #7e766f;
+    /* testo secondario */
+    --line: #e7dfd6;
+    /* bordi soft */
+    --brand: #b68662;
+    /* pulsanti beige scuro */
+    --black: #111111;
+    /* pulsanti scuri */
+    --container: min(1200px, 94vw);
+}
+
+/* ============== PAGINA ============== */
+.pd-page {
+    background: var(--bg);
+    font-family: "Lora", serif;
+}
+
+/* container principale */
+.pd {
+    width: var(--container);
+    margin: 0 auto;
+    padding: 22px 0 40px;
+    color: var(--ink);
+}
+
+/* ====== HERO ====== immagine sx | info dx ====== */
+.pd-hero {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.pd-img {
+    width: 100%;
+    height: auto;
+    max-height: 68vh;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 8px;
+    background: #fff;
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .05));
+}
+
+.pd-info {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .05);
+}
+
+/* Titolo e descrizione */
+.pd-title {
+    font-weight: 500;
+    font-size: clamp(26px, 2.6vw, 36px);
+    line-height: 1.18;
+    margin: 0 0 8px;
+    color: var(--ink);
+}
+
+.pd-subtitle {
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
+
+/* info meta */
+.pd-meta {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+}
+
+.pd-meta li {
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+}
+
+/* pulsanti */
+.btn-wl {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .05);
+    transition: transform .04s ease, filter .15s ease;
+}
+
+.btn-wl:hover {
+    filter: brightness(1.02);
+}
+
+.btn-wl:active {
+    transform: translateY(1px);
+}
+
+.btn-wl--accent {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+/* ====== SEZIONI SOTTO ====== */
+.pd-sections {
+    margin-top: 22px;
+    display: grid;
+    gap: 16px;
+}
+
+/* card “flat” */
+.pd-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .04);
+}
+
+/* titoli sezioni */
+.pd-card h2 {
+    font-weight: 500;
+    font-size: clamp(18px, 1.9vw, 22px);
+    margin: 0 0 10px;
+    color: var(--ink);
+}
+
+/* testo */
+.pd-card p {
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+/* ====== RECENSIONI ====== */
+.pd-review {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #fff;
+    margin-bottom: 10px;
+}
+
+.pd-review .who {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.pd-review .when {
+    font-size: .92rem;
+    color: var(--muted);
+}
+
+/* form recensione inline */
+.rating {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: .25rem;
+    margin-bottom: 8px;
+}
+
+.rating input {
+    display: none;
+}
+
+.rating label {
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #d0d0d0;
+    line-height: 1;
+}
+
+.rating label::before {
+    content: '★';
+}
+
+.rating input:checked~label,
+.rating label:hover,
+.rating label:hover~label {
+    color: #b68662;
+}
+
+/* mobile */
+@media (max-width: 991px) {
+    .pd-hero {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .pd-img {
+        max-height: 52vh;
+    }
+}
+
+
+/* ===== RECENSIONI DESIGN PREMIUM ===== */
+
+.pd-review-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .04);
+    transition: all .25s ease;
+}
+
+.pd-review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, .08);
+}
+
+.review-header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+}
+
+.review-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .08);
+}
+
+.review-author {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.review-date {
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+.review-stars {
+    font-weight: 500;
+    color: var(--brand);
+    font-size: 1rem;
+}
+
+.review-content {
+    line-height: 1.6;
+    color: var(--ink);
+}

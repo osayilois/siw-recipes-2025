@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+
+:root {
+    --beige-50: #FBF7F2;
+    --beige-100: #F6EFE7;
+    --beige-300: #E7DACE;
+    --brown-400: #B08968;
+    --brown-500: #8C6A4A;
+    --ink: #2B2B2B;
+}
+
+body {
+    background: var(--beige-50);
+    color: var(--ink);
+    font-family: "Quicksand", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.table thead th {
+    font-weight: 600;
+    border-bottom-width: 2px;
+}
+
+.table-striped>tbody>tr:nth-of-type(odd)>* {
+    background-color: rgb(246 239 231 / .28);
+}
+
+.thumb {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--beige-100);
+}
+
+/* bottoni tema (riusa le classi di header.css) */
+.btn-brown {
+    background: var(--brown-400);
+    border: 1px solid var(--brown-500);
+    color: #fff;
+}
+
+.btn-brown:hover {
+    background: var(--brown-500);
+    border-color: var(--brown-500);
+    color: #fff;
+}
+
+.btn-outline-brown {
+    border: 1px solid var(--brown-400);
+    color: var(--brown-500);
+}
+
+.btn-outline-brown:hover {
+    background: var(--brown-400);
+    border-color: var(--brown-400);
+    color: #fff;
+}
+
+.admin-search {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 12px 0 10px;
+}
+
+.admin-search input[type="search"] {
+    flex: 1;
+    min-width: 260px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+}
+
+.search-meta {
+    margin: 4px 0 10px;
+    color: var(--muted);
+    font-size: .95rem;
+}
+
+/* variante “ghost” coerente col tuo tema */
+.btn-wl--ghost {
+    background: #fff;
+    border-color: var(--line);
+    color: var(--muted);
+}
+
+.btn-wl--ghost:hover {
+    filter: brightness(1.02);
+}
+
+/* ===== SEARCH sotto header (come home) ===== */
+.search-row {
+    margin: 10px auto 0;
+}
+
+.searchbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid var(--beige-300);
+    border-radius: 999px;
+    padding: 10px 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .04);
+}
+
+.searchbar i.bi {
+    color: #6b7280;
+    font-size: 1.05rem;
+}
+
+.searchbar input[type="search"] {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 1rem;
+    color: var(--ink);
+    width: 100%;
+}
+
+.searchbar__clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: #6b7280;
+    border: 0;
+    background: transparent;
+}
+
+.searchbar__clear:hover {
+    background: #f3f4f6;
+}
+
+
+/* EXTRA STUFF */
+
+.status-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.status-active {
+    background: #4CAF50;
+}
+
+.status-blocked {
+    background: #E53935;
+}
+
+
+/* extra pt.2 */
+
+.recipe-cover {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 16px;
+    background: var(--beige-100);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .05);
+    transition: transform .25s ease;
+}
+
+.recipe-cover:hover {
+    transform: scale(1.02);
+}
+
+/* Card commenti */
+.card {
+    border: none;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, .04);
+    transition: all .25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 14px 28px rgba(0, 0, 0, .08);
+}
+
+
+.hover-scale {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hover-scale:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.btn-wl--danger {
+    background: #e74c3c;
+    border-color: #c0392b;
+    color: #fff;
+}
+
+.btn-wl--danger:hover {
+    background: #c0392b;
+    border-color: #c0392b;
+}
+
+
+.star-rating {
+    direction: rtl;
+    display: inline-flex;
+    font-size: 1.5rem;
+}
+
+.star-rating input {
+    display: none;
+}
+
+.star-rating label {
+    position: relative;
+    width: 1.2em;
+    cursor: pointer;
+    color: #ddd;
+    /* grigio stelle non selezionate */
+}
+
+.star-rating label::before {
+    content: '★';
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.star-rating input:checked~label::before,
+.star-rating label:hover,
+.star-rating label:hover~label {
+    color: #ffc107;
+    /* oro */
+    transition: color 0.2s;
+}
+
+
+/* ========== BUTTON TOGGLE UTENTE ========== */
+.btn-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background-color: var(--panel);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.btn-toggle:hover {
+    background-color: var(--brand);
+    color: #fff;
+    border-color: var(--brand);
+    transform: translateY(-1px);
+}
+
+.btn-toggle:active {
+    transform: translateY(1px);
+}
+
+
+
+
+
+
+h1 {
+    font-weight: 600;
+}
+
+h5 {
+    font-weight: 600;
+    margin-bottom: 12px;
+}

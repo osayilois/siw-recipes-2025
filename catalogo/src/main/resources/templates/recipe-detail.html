@@ -1,0 +1,174 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="it">
+
+<head>
+    <meta charset="utf-8">
+    <title th:text="${recipe.title}">Dettaglio ricetta</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS globale admin-view -->
+    <link rel="stylesheet" th:href="@{/css/admin-view.css}">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+
+    <main class="container py-4">
+
+        <!-- BACK: solo autore -->
+        <a class="btn btn-outline-secondary mb-3"
+            th:if="${meId != null and recipe.owner != null and meId == recipe.owner.id}" th:href="@{/profile/recipes}">
+            ← Le mie ricette
+        </a>
+
+        <!-- HERO: immagine sx, info dx -->
+        <!-- CARD PRINCIPALE DETTAGLIO -->
+        <div class="card p-4 mb-4">
+
+            <div class="row g-4 align-items-start">
+
+                <!-- IMMAGINE -->
+                <div class="col-md-5">
+                    <th:block
+                        th:with="imgUrl=${#strings.isEmpty(recipe.imageUrl) ? '/img/placeholder.png' : recipe.imageUrl}">
+                        <img th:src="${imgUrl}" th:alt="${recipe.title}" class="recipe-cover"
+                            onerror="this.onerror=null;this.src='/img/placeholder.png';">
+                    </th:block>
+                </div>
+
+                <!-- INFO -->
+                <div class="col-md-7">
+
+                    <h1 th:text="${recipe.title}" class="mb-2"></h1>
+
+                    <p th:text="${recipe.shortDescription}" class="text-muted mb-3"></p>
+
+                    <p><strong>Categoria:</strong>
+                        <span th:text="${recipe.category}"></span>
+                    </p>
+
+                    <p><strong>Difficoltà:</strong>
+                        <span class="badge bg-light text-dark" th:text="${recipe.difficolta}"></span>
+                    </p>
+
+                    <p><strong>Tempo preparazione:</strong>
+                        <span th:text="${recipe.tempoPreparazione}"></span> min
+                    </p>
+
+                    <p><strong>Autore:</strong>
+                        <span th:text="${recipe.owner != null ? recipe.owner.email : 'Sconosciuto'}"></span>
+                    </p>
+
+                    <p><strong>Data:</strong>
+                        <span th:text="${#temporals.format(recipe.createdAt, 'dd/MM/yyyy')}"></span>
+                    </p>
+
+                    <!-- Bottoni autore -->
+                    <div class="mt-3 d-flex gap-2" th:if="${meId != null and meId == recipe.owner.id}">
+
+                        <a class="btn btn-brown btn-sm" th:href="@{|/recipes/${recipe.id}/edit|}">
+                            Modifica
+                        </a>
+
+                        <form th:action="@{|/recipes/${recipe.id}/delete|}" method="post"
+                            onsubmit="return confirm('Eliminare definitivamente la ricetta?');">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Elimina
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <!-- INGREDIENTI -->
+            <div class="mb-4">
+                <h5>Ingredienti</h5>
+                <p class="text-muted"
+                    th:utext="${#strings.isEmpty(recipe.ingredients) ? 'Nessun ingrediente indicato.' : recipe.ingredients}">
+                </p>
+            </div>
+
+            <!-- PROCEDIMENTO -->
+            <div>
+                <h5>Procedimento</h5>
+                <p class="text-muted"
+                    th:utext="${#strings.isEmpty(recipe.instructions) ? 'Procedimento non disponibile.' : recipe.instructions}">
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Recensioni -->
+        <div class="mb-4">
+            <h3>Recensioni</h3>
+
+            <!-- Form recensione (loggati e non autore) -->
+            <div th:if="${meId != null and meId != recipe.owner.id}" class="mb-4">
+                <form th:action="@{'/reviews/recipes/' + ${recipe.id} + '/create'}" method="post">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                    <div class="mb-2">
+                        <label class="form-label">Valutazione:</label>
+                        <div class="star-rating">
+                            <th:block th:each="i : ${#numbers.sequence(5,1)}">
+                                <input type="radio" th:id="${'star' + i}" name="stars" th:value="${i}"
+                                    th:checked="${i == 5}">
+                                <label th:for="${'star' + i}" title="${i} stelle"></label>
+                            </th:block>
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label">Commento</label>
+                        <textarea name="content" class="form-control" rows="3" maxlength="2000"
+                            placeholder="Scrivi la tua esperienza..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-brown btn-sm">Invia</button>
+                </form>
+            </div>
+
+
+            <p th:if="${meId == null}" class="text-muted small mb-3">
+                Per recensire devi <a th:href="@{/login}">accedere</a>.
+            </p>
+
+            <!-- Lista recensioni -->
+            <div class="row row-cols-1 row-cols-md-2 g-3">
+                <div class="col" th:each="rev : ${reviews}">
+                    <div class="card review-card h-100 shadow-sm p-2 border rounded">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <strong th:text="${rev.author != null ? rev.author.email : 'Anonimo'}"></strong>
+                            <span class="text-warning">
+                                <i class="bi bi-star-fill" th:each="i : ${#numbers.sequence(rev.stars,1)}"></i>
+                            </span>
+                        </div>
+                        <p th:text="${rev.content}"></p>
+                        <small class="text-muted"
+                            th:text="${#temporals.format(rev.createdAt, 'dd/MM/yyyy HH:mm')}"></small>
+                    </div>
+                </div>
+            </div>
+
+            <p th:if="${reviews.empty}" class="text-muted">Ancora nessuna recensione.</p>
+        </div>
+
+    </main>
+    <!-- Footer -->
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+</body>
+
+</html>
